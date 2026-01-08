@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Silent Partner - 为聋哑等残障人士提供专业服务">
+  <meta name="author" content="">
+
+  <title>Silent Partner</title>
+
+  <!-- Bootstrap Core CSS -->
+  <link href="static/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Web Fonts -->
+  <link href='http://fonts.googleapis.com/css?family=Roboto:400,900,700,500,300' rel='stylesheet' type='text/css'>
+  <!-- Flaticon CSS -->
+  <link href="static/fonts/flaticon/flaticon.css" rel="stylesheet">
+  <!-- font-awesome CSS -->
+  <link href="static/css/font-awesome.min.css" rel="stylesheet">
+  <!-- owl.carousel CSS -->
+  <link href="static/owl-carousel/owl.carousel.css" rel="stylesheet">
+  <link href="static/owl-carousel/owl.theme.css" rel="stylesheet">
+  <!-- Offcanvas CSS -->
+  <link href="static/css/hippo-off-canvas.css" rel="stylesheet">
+  <!-- animate CSS -->
+  <link href="static/css/animate.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link href="static/css/style.css" rel="stylesheet">
+  <!-- Responsive CSS -->
+  <link href="static/css/responsive.css" rel="stylesheet">
+
+  <script src="static/js/vendor/modernizr-2.8.1.min.js"></script>
+
+  <style>
+    /* 单页应用样式 */
+    .page-content {
+      display: none;
+    }
+    .page-content.active {
+      display: block;
+    }
+    .image-container {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    .label {
+      position: absolute;
+      cursor: pointer;
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 5px;
+      border-radius: 5px;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+    .label:hover {
+      background-color: rgba(255, 255, 255, 0.9);
+      transform: scale(1.05);
+    }
+    #esp32 {
+      top: 50px;
+      left: 150px;
+    }
+    #ultrasonic {
+      top: 100px;
+      right: 50px;
+    }
+    #sound {
+      bottom: 50px;
+      left: 120px;
+    }
+    #info-box {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      width: 100%;
+      max-width: 400px;
+      display: none;
+    }
+    .job-listing {
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid #eee;
+      border-radius: 5px;
+      transition: all 0.3s;
+    }
+    .job-listing:hover {
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .breadcrumb {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+<div id="st-container" class="st-container">
+  <div class="st-pusher">
+    <div class="st-content">
+      <div class="st-content-inner">
+        <!-- 导航栏 -->
+        <header>
+          <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+            <div class="container">
+              <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse">
+                  <span class="sr-only">切换导航</span>
+                  <span class="icon-bar"></span>
+                  <span class="icon-bar"></span>
+                  <span class="icon-bar"></span>
+                </button>
+                <h1 class="logo"><a class="navbar-brand" href="#" data-page="home"><img src="static/img/logo.jpg" alt="Silent Partner"></a></h1>
+              </div>
+
+              <div class="collapse navbar-collapse" id="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                  <li class="active"><a href="#" data-page="home">主页</a></li>
+                  <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">关于 <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                      <li><a href="#" data-page="about-us">关于我们</a></li>
+                      <li><a href="#" data-page="about-me">关于我</a></li>
+                    </ul>
+                  </li>
+                  <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">服务 <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                      <li><a href="#" data-page="employment">就业辅助</a></li>
+                      <li><a href="#" data-page="sign-language">手语翻译</a></li>
+                      <li><a href="#" data-page="e-shoes">Silent E-shoes</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="#" data-page="contact">联系我们</a></li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+        </header>
+
+        <!-- 页面内容容器 -->
+        <div id="page-container">
+
+          <!-- 主页内容 -->
+          <div id="home" class="page-content active">
+            <div id="x-corp-carousel" class="carousel slide hero-slide" data-ride="carousel">
+              <ol class="carousel-indicators">
+                <li data-target="#x-corp-carousel" data-slide-to="0" class="active"></li>
+                <li data-target="#x-corp-carousel" data-slide-to="1"></li>
+              </ol>
+              <div class="carousel-inner" role="listbox">
+                <div class="item active">
+                  <img src="static/img/slider-bg1.png" alt="手语翻译">
+                  <div class="container">
+                    <div class="carousel-caption">
+                      <h1 class="animated lightSpeedIn" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">手语翻译</h1>
+                      <p class="lead animated lightSpeedIn" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                        利用先进的语音识别技术将说话者的语音内容转换为手语，同时也可以利用先进的计算机视觉和机器学习技术，
+                        将手语动作准确地转换为文字或语音，从而实现听力障碍人士与其他人之间的无缝交流。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="item">
+                  <img src="static/img/slider-bg3.png" alt="就业辅助">
+                  <div class="container">
+                    <div class="carousel-caption">
+                      <h1 class="animated bounceIn" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">就业辅助</h1>
+                      <p class="lead animated bounceIn" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                        通过个性化的职业指导和培训，帮助残障人士提升就业能力，并为他们提供更多的就业机会和支持。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <a class="left carousel-control" href="#x-corp-carousel" role="button" data-slide="prev">
+                <i class="fa fa-angle-left" aria-hidden="true"></i>
+                <span class="sr-only">上一个</span>
+              </a>
+              <a class="right carousel-control" href="#x-corp-carousel" role="button" data-slide="next">
+                <i class="fa fa-angle-right" aria-hidden="true"></i>
+                <span class="sr-only">下一个</span>
+              </a>
+            </div>
+
+            <div class="container">
+              <div class="content-wrapper">
+                <section class="intro-wrapper">
+                  <div class="row">
+                    <div class="col-lg-6 col-md-8">
+                      <h2 class="wow fadeInDown">欢迎来到Hear Bridge Technologies</h2>
+                      <h3 class="wow fadeInDown">关于我们</h3>
+                      <p class="wow fadeInDown">我们是一家致力于为聋哑等残障人士提供专业服务的公司。通过使用最新的语音识别技术，我们能够将说话者的语音内容转换为手语动作，满足听力障碍人士的沟通需求。同时，我们的手语识别系统能够将手语动作准确地转换为文字或语音，以便非手语使用者理解。</p>
+                      <h3 class="wow fadeInDown">我们的使命</h3>
+                      <p class="wow fadeInDown">通过技术创新和无障碍服务，为聋哑等残障人士创造一个更加平等和包容的世界。我们相信每个人都应该有权利和机会与他人进行有效的沟通，无论他们是否面临残障。我们将不懈努力，为残障人士提供最好的服务和支持。</p>
+                      <a class="btn btn-primary wow fadeInDown" href="#" data-page="about-us">了解更多</a>
+                    </div>
+                    <div class="col-lg-6 col-md-4"></div>
+                  </div>
+                </section>
+
+                <section class="service-wrapper">
+                  <h2 class="section-title wow fadeInDown">我们的服务</h2>
+                  <div class="row">
+                    <div class="col-md-6 wow fadeInRight">
+                      <div class="media">
+                        <a class="media-left" href="#" data-page="sign-language">
+                          <span class="icon bg2 flaticon-syncing"></span>
+                        </a>
+                        <div class="media-body">
+                          <h3 class="media-heading"><a href="#" data-page="sign-language">手语翻译</a></h3>
+                          <p>利用先进的语音识别技术将说话者的语音内容转换为手语，同时也可以利用先进的计算机视觉和机器学习技术，
+                            将手语动作准确地转换为文字或语音，从而实现听力障碍人士与其他人之间的无缝交流。</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6 wow fadeInRight">
+                      <div class="media">
+                        <a class="media-body" href="#" data-page="e-shoes">
+                          <span class="icon bg4 flaticon-square51"></span>
+                        </a>
+                        <div class="media-body">
+                          <h3 class="media-heading"><a href="#" data-page="e-shoes">Silent E-shoes</a></h3>
+                          <p>Silent E-shoes 是一款智能鞋，通过嵌入式传感器和反馈系统帮助用户实现精准的运动步态分析，并为行动障碍人士提供行走辅助。</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 wow fadeInRight">
+                      <div class="media">
+                        <a class="media-body" href="#" data-page="employment">
+                          <span class="icon bg3 flaticon-file24"></span>
+                        </a>
+                        <div class="media-body">
+                          <h3 class="media-heading"><a href="#" data-page="employment">就业辅助</a></h3>
+                          <div class="col-md-6 wow fadeInRight">
+                            <p style="margin-left: -3px">通过个性化的职业指导和培训，帮助残障人士提升就业能力，并为他们提供更多的就业机会和支持。</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+
+          <!-- 手语翻译页面 -->
+          <div id="sign-language" class="page-content">
+            <section class="page-header-wrapper">
+              <div class="container">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="page-header">
+                      <h1>手语翻译</h1>
+                    </div>
+                    <ol class="breadcrumb">
+                      <li><a href="#" data-page="home">主页</a></li>
+                      <li><a href="#" data-page="employment">服务</a></li>
+                      <li class="active">手语翻译</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="container">
+              <div class="content-wrapper">
+                <div class="inner-content">
+                  <div class="row">
+                    <div class="col-xs-12 col-sm-8 col-md-9">
+                      <article class="blog-post-wrapper sticky">
+                        <div class="entry-content">
+                          <p>利用先进的语音识别技术将说话者语音内容转换为手语，同时也可以利用先进的计算机视觉和机器学习技术，将手语动作准确地转换为文字或语音，
+                            从而实现与听障人士的无缝交流。</p>
+                        </div>
+                        <div class="post-thumbnail">
+                          <img src="static/img/blog/blog-2.jpg" class="img-responsive" alt="手语翻译">
+                        </div>
+                        <footer class="entry-footer">
+                          <form id="uploadForm" method="post" enctype="multipart/form-data">
+                            <label for="fileInput" class="btn btn-primary">开启翻译</label>
+                            <input type="file" name="file" id="fileInput" style="display: none;">
+                            <button type="submit" style="display: none;">上传</button>
+                          </form>
+                        </footer>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 就业辅助页面 -->
+          <div id="employment" class="page-content">
+            <section class="page-header-wrapper">
+              <div class="container">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="page-header">
+                      <h1>就业机会</h1>
+                    </div>
+                    <ol class="breadcrumb">
+                      <li><a href="#" data-page="home">主页</a></li>
+                      <li class="active">就业机会</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="container">
+              <div class="content-wrapper">
+                <div class="inner-content">
+                  <div class="row">
+                    <div class="col-xs-12 col-sm-8 col-md-9">
+                      <div class="employment-section">
+                        <div class="job-listing">
+                          <h3>咖啡师</h3>
+                          <p><strong>就业地点：</strong>苏州&nbsp;&nbsp;&nbsp;&nbsp;<strong>场地：</strong>苏州市太仓市无声咖啡厅&nbsp;&nbsp;&nbsp;&nbsp;<strong>发布时间：</strong>2024-10-08</p>
+                          <p><strong>岗位描述：</strong>负责咖啡制作和销售</p>
+                        </div>
+                        <div class="job-listing">
+                          <h3>咖啡师</h3>
+                          <p><strong>就业地点：</strong>苏州&nbsp;&nbsp;&nbsp;&nbsp;<strong>场地：</strong>苏州市太仓市聆听咖啡 &nbsp;&nbsp;&nbsp;&nbsp;<strong>发布时间：</strong>2024-10-08</p>
+                          <p><strong>岗位描述：</strong>咖啡制作和销售</p>
+                        </div>
+                        <div class="job-listing">
+                          <h3>图书管理员</h3>
+                          <p><strong>就业地点：</strong>南京 &nbsp;&nbsp;&nbsp;&nbsp;<strong>场地：</strong>建邺区银杏里书本服务站&nbsp;&nbsp;&nbsp;&nbsp;<strong>发布时间：</strong>2024-10-11</p>
+                          <p><strong>岗位描述：</strong>陈列图书，接待顾客</p>
+                        </div>
+                        <div class="job-listing">
+                          <h3>服务员</h3>
+                          <p><strong>就业地点：</strong>苏州&nbsp;&nbsp;&nbsp;&nbsp;<strong>场地：</strong>善爱e家&nbsp;&nbsp;&nbsp;&nbsp;<strong>发布时间：</strong>2024-10-15</p>
+                          <p><strong>岗位描述：</strong>打扫店面，接待客人</p>
+                        </div>
+                        <div class="job-listing">
+                          <h3>超市售货员</h3>
+                          <p><strong>就业地点：</strong>苏州&nbsp;&nbsp;&nbsp;&nbsp;<strong>场地：</strong>善爱e家&nbsp;&nbsp;&nbsp;&nbsp;<strong>发布时间：</strong>2024-10-15</p>
+                          <p><strong>岗位描述：</strong>打扫卫生，收银</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Silent E-shoes页面 -->
+          <div id="e-shoes" class="page-content">
+            <section class="page-header-wrapper">
+              <div class="container">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="page-header">
+                      <h1>Silent E-shoes</h1>
+                    </div>
+                    <ol class="breadcrumb">
+                      <li><a href="#" data-page="home">主页</a></li>
+                      <li><a href="#" data-page="employment">服务</a></li>
+                      <li class="active">Silent E-shoes</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="container">
+              <div class="content-wrapper">
+                <div class="inner-content">
+                  <div class="row">
+                    <div class="col-xs-12 col-sm-8 col-md-9">
+                      <article class="blog-post-wrapper">
+                        <div class="entry-content">
+                          <p>Silent E-shoes 是一款集成了步态分析和行动辅助功能的智能鞋。通过嵌入的传感器，鞋子可以实时监控用户的步态并提供即时反馈，帮助行动不便人士提高行走稳定性和安全性。</p>
+                          <ul>
+                            <li>步态分析和矫正</li>
+                            <li>实时震动反馈防跌倒</li>
+                            <li>通过移动应用同步行走数据</li>
+                            <li>长期数据存储与个性化分析</li>
+                          </ul>
+                        </div>
+                        <div class="post-thumbnail">
+                          <img src="static/img/shoes3.jpg" class="img-responsive" alt="Silent E-shoes">
+                        </div>
+                        <h3>Silent E-shoes 技术特性</h3>
+                        <div class="image-container">
+                          <img src="static/img/shoes4.jpg" alt="带传感器的鞋子" class="img-responsive">
+                          <div id="esp32" class="label" data-info="static/img/shoes2.jpg">ESP32芯片</div>
+                          <div id="ultrasonic" class="label" data-info="static/img/SR04.jpg">HC-SR04超声波传感器</div>
+                          <div id="sound" class="label" data-info="static/img/KY037.jpg">KY-037声音传感器</div>
+                        </div>
+                        <div id="info-box"></div>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 关于我们页面 -->
+          <div id="about-us" class="page-content">
+            <section class="page-header-wrapper">
+              <div class="container">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="page-header">
+                      <h1>关于我们</h1>
+                    </div>
+                    <ol class="breadcrumb">
+                      <li><a href="#" data-page="home">主页</a></li>
+                      <li class="active">关于我们</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="container">
+              <div class="content-wrapper">
+                <div class="inner-content">
+                  <div class="row">
+                    <div class="col-xs-12 col-sm-8 col-md-9">
+                      <article class="blog-post-wrapper">
+                        <div class="entry-content">
+                          <h3>公司简介</h3>
+                          <p>Hear Bridge Technologies 是一家专注于为残障人士提供创新技术解决方案的公司。我们致力于通过先进的技术手段，打破沟通和行动的障碍，让每个人都能平等地参与社会活动。</p>
+                          <h3>我们的愿景</h3>
+                          <p>创造一个无障碍的世界，让所有残障人士都能享受科技带来的便利，实现自我价值。</p>
+                          <h3>核心价值观</h3>
+                          <ul>
+                            <li>创新：不断探索新技术</li>
+                            <li>包容：服务所有人群</li>
+                            <li>责任：对社会负责</li>
+                            <li>卓越：追求最高标准</li>
+                          </ul>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 关于我页面 -->
+          <div id="about-me" class="page-content">
+            <!-- 类似结构，内容可自定义 -->
+          </div>
+
+          <!-- 联系我们页面 -->
+          <div id="contact" class="page-content">
+            <!-- 类似结构，内容可自定义 -->
+          </div>
+
+        </div>
+
+        <!-- 公共页脚 -->
+        <section class="footer-widget-wrapper">
+          <div class="container">
+            <div class="row">
+              <div class="col-md-6 col-sm-12">
+                <div class="footer-widget">
+                  <h3 class="wow fadeInDown">订阅通讯</h3>
+                  <form class="wow fadeInDown" id="newsletter-form">
+                    <div class="form-group">
+                      <label class="sr-only" for="exampleInputEmail1">电子邮箱地址</label>
+                      <input type="email" class="form-control" id="exampleInputEmail1" placeholder="电子邮箱">
+                    </div>
+                    <button type="submit" class="btn btn-primary">订阅</button>
+                  </form>
+                  <div class="social-link wow fadeInDown">
+                    <ul>
+                      <li><a href="#"><i class="fa fa-rss"></i></a></li>
+                      <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+                      <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+                      <li><a href="#"><i class="fa fa-google-plus"></i></a></li>
+                      <li><a href="#"><i class="fa fa-youtube"></i></a></li>
+                      <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+                      <li><a href="#"><i class="fa fa-flickr"></i></a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-2 col-sm-4 col-xs-4">
+                <div class="footer-widget">
+                  <h3 class="wow fadeInDown">客户支持</h3>
+                  <ul class="wow fadeInDown">
+                    <li><a href="#">客户支持</a></li>
+                    <li><a href="#">培训</a></li>
+                    <li><a href="#">在线培训</a></li>
+                    <li><a href="#">定制培训</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-2 col-sm-4 col-xs-4">
+                <div class="footer-widget">
+                  <h3 class="wow fadeInDown">信息</h3>
+                  <ul class="wow fadeInDown">
+                    <li><a href="#">文章</a></li>
+                    <li><a href="#">评论</a></li>
+                    <li><a href="#">奖项</a></li>
+                    <li><a href="#">视频剪辑</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-2 col-sm-4 col-xs-4">
+                <div class="footer-widget">
+                  <h3 class="wow fadeInDown">解决方案</h3>
+                  <ul class="wow fadeInDown">
+                    <li><a href="#">联系中心</a></li>
+                    <li><a href="#">知识</a></li>
+                    <li><a href="#">管理</a></li>
+                    <li><a href="#">网页自助服务</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer-wrapper">
+          <div class="container">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="copyright">
+                  <p>Copyright &copy; 2023 Silent Partner. All rights reserved.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======== OFFCANVAS MENU ========= -->
+<div class="offcanvas-menu offcanvas-effect visible-xs">
+  <button type="button" class="close" aria-hidden="true" data-toggle="offcanvas" id="off-canvas-close-btn">&times;</button>
+  <h3>侧边栏菜单</h3>
+  <div>
+    <ul>
+      <li><a href="#" data-page="home">主页</a></li>
+      <li><a href="#" data-page="about-us">关于我们</a></li>
+      <li><a href="#" data-page="about-me">关于我</a></li>
+      <li><a href="#" data-page="sign-language">手语翻译</a></li>
+      <li><a href="#" data-page="employment">就业辅助</a></li>
+      <li><a href="#" data-page="e-shoes">Silent E-shoes</a></li>
+      <li><a href="#" data-page="contact">联系我们</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Preloader -->
+<div id="preloader">
+  <div id="status">
+    <div class="status-mes"></div>
+  </div>
+</div>
+
+<!-- jQuery -->
+<script src="static/js/jquery.js"></script>
+<!-- Bootstrap Core JavaScript -->
+<script src="static/js/bootstrap.min.js"></script>
+<!-- wow.min.js -->
+<script src="static/js/wow.min.js"></script>
+<!-- owl-carousel -->
+<script src="static/owl-carousel/owl.carousel.min.js"></script>
+<!-- smoothscroll -->
+<script src="static/js/smoothscroll.js"></script>
+<!-- Offcanvas Menu -->
+<script src="static/js/hippo-offcanvas.js"></script>
+<!-- easypiechart -->
+<script src="static/js/jquery.easypiechart.min.js"></script>
+<!-- Scrolling Nav JavaScript -->
+<script src="static/js/jquery.easing.min.js"></script>
+<!-- Magnific-popup -->
+<script src="static/js/jquery.magnific-popup.min.js"></script>
+<!-- Shuffle.min js -->
+<script src="static/js/jquery.shuffle.min.js"></script>
+<!-- Custom Script -->
+<script src="static/js/scripts.js"></script>
+
+<script>
+  // 页面切换功能
+  $(document).ready(function() {
+    // 初始化wow.js
+    new WOW().init();
+
+    // 页面切换函数
+    function showPage(pageId) {
+      // 隐藏所有页面
+      $('.page-content').removeClass('active').hide();
+
+      // 显示目标页面
+      $('#' + pageId).addClass('active').show();
+
+      // 更新导航栏活动状态
+      $('.navbar-nav li').removeClass('active');
+      $('.navbar-nav a[data-page="' + pageId + '"]').parent().addClass('active');
+
+      // 滚动到顶部
+      $('html, body').animate({ scrollTop: 0 }, 300);
+
+      // 如果是主页，重新初始化轮播
+      if (pageId === 'home') {
+        $('#x-corp-carousel').carousel('cycle');
+      }
+    }
+
+    // 导航链接点击事件
+    $('a[data-page]').on('click', function(e) {
+      e.preventDefault();
+      var pageId = $(this).data('page');
+      showPage(pageId);
+
+      // 在移动端关闭菜单
+      if ($(window).width() < 768) {
+        $('.navbar-toggle').click();
+      }
+    });
+
+    // 文件上传处理
+    $('#uploadForm').on('submit', function(e) {
+      e.preventDefault();
+      var fileInput = $('#fileInput')[0];
+      if (fileInput.files.length > 0) {
+        var formData = new FormData();
+        formData.append('file', fileInput.files[0]);
+
+        // 这里应该是实际的上传处理逻辑
+        // 示例：使用AJAX上传
+        alert('文件已选择，开始上传处理...');
+        // $.ajax({
+        //     url: '/upload',
+        //     type: 'POST',
+        //     data: formData,
+        //     processData: false,
+        //     contentType: false,
+        //     success: function(response) {
+        //         alert('上传成功！');
+        //     },
+        //     error: function() {
+        //         alert('上传失败！');
+        //     }
+        // });
+      } else {
+        alert('请先选择文件！');
+      }
+    });
+
+    // Silent E-shoes 标签点击事件
+    $('.label').on('click', function() {
+      var imgSrc = $(this).data('info');
+      if (imgSrc) {
+        $('#info-box').html('<img src="' + imgSrc + '" class="img-responsive" alt="特性图片">').show();
+      }
+    });
+
+    // 通讯订阅表单处理
+    $('#newsletter-form').on('submit', function(e) {
+      e.preventDefault();
+      var email = $('#exampleInputEmail1').val();
+      if (email) {
+        alert('感谢订阅！我们将发送最新资讯到：' + email);
+        $('#exampleInputEmail1').val('');
+      }
+    });
+
+    // 处理面包屑导航
+    $('.breadcrumb a').on('click', function(e) {
+      e.preventDefault();
+      var pageId = $(this).data('page');
+      if (pageId) {
+        showPage(pageId);
+      }
+    });
+
+    // 默认显示主页
+    showPage('home');
+  });
+</script>
+</body>
+</html>
